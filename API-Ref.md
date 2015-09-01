@@ -45,4 +45,3 @@ SDKを利用せず Web API を利用することで DMP による分析が可能
 | 言語 | lang |  | 文字列 | ja | lang | 端末設定言語 |
 | キャリア | carrier |  | 整数 | 44010 | car | SIMから取れる情報（docomo：44010、SoftBank：44020、AU：44050） |
 | 通信種別 | network |  | 文字列 | wifi | nw |  |
-| インストールアプリ一覧 | other-apps |  | 文字列(コンマ区切り) |  | oap |  |
