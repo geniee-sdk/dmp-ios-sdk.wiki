@@ -8,7 +8,7 @@ SDKを利用せず Web API を利用することで DMP による分析が可能
 <dt>メソッド</dt>
 <dd>POST</dd>
 <dt>エンドポイント</dt>
-<dd>genieedmp.com/api/v1/store</dd>
+<dd>https://genieedmp.com/api/v1/store</dd>
 <dt>フォーマット</dt>
 <dd>x-www-url-form-encoded(QueryString)</dd>
 <dt>その他</dt>
