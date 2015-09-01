@@ -42,6 +42,8 @@ AppDelegate.m 内の didFinishLaunchingWithOptions 内で、SDKの初期化メ�
 + (void)pushPurchase:(NSString *)eventname productId:(NSString *)productId price:(float)price currency:(NSString *)currency
 ```
 
+使用例
+
 ```
 [GNDTracker pushPurchase:@"buyItem" productId:productId price:@(200.0) currency:@"JPY"];
 ```
