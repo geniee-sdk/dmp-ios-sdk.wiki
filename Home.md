@@ -6,5 +6,6 @@
 - [[SDKの導入|Install-iOS-SDK]]
 - [[初期化|Initialize-SDK]]
 - [[イベント発行方法|Push-Event]]
+- [[APIによるアクセス|API-Ref]]
 
-#### 導入サポート
+<!-- #### 導入サポート -->
