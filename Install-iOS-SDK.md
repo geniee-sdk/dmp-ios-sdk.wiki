@@ -20,14 +20,14 @@ GenieeDMP.frameworkが今回提供するframeworkです。
 AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降となります。当SDKの対象OSはiOS6以降です。
 
 参考画像  
-![参考画像](LinkBinary.png)
+![参考画像](wiki/images/LinkBinary.png)
 
 ###その他設定
 
 Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
 
 参考画像  
-![参考画像](Other_Linker.png)
+![参考画像](wiki/images/Other_Linker.png)
 
 ###トラッキング IDの取得
 
