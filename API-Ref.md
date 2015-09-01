@@ -17,30 +17,30 @@ SDKを利用せず Web API を利用することで DMP による分析が可能
 
 ### リクエストヘッダ
 
-| 項目 | ヘッダ名 | 必須 | フォーマット | ログ上の項目名 |
-|:----------:|:-----------:|:------------:|:------------:|:------------:|
-| トラッキングID | X-Tracking-ID | ○ | 文字列 | tid |
+| 項目 | ヘッダ名 | 必須 | フォーマット |
+|:----------:|:-----------:|:------------:|:------------:|
+| トラッキングID | X-Tracking-ID | ○ | 文字列 |
 
 ### リクエストボディ
 
-| 項目 | キー | 必須 | フォーマット | サンプル | ログ上の項目名 | 説明 |
-|:----------:|:-----------:|:------------:|:------------:|:------------:|:------------:|:------------:|
-| イベントタイプ | type | ○ | 文字列 | install/purchase/event/active/inactive | et | インストール、通常イベント、課金イベントなどのイベント種別を識別 |
-| イベントの発生時刻 | time | ○ | タイムスタンプ | 1429855067 | ets | イベントが発生した時のタインプスタンプ |
-| イベント名 | event |  | 文字列 | tutorial | ev | 「チュートリアル完了」、「レベル10に達成」、などのイベント 開発者が任意文字列を指定可能 |
-| 起動時間 | active-time |  | 整数 | 20 | act | 秒数 |
-| アイテムID | product-id |  | 文字列 | jp.co.geniee.sampleapp.item1 | itm |  |
-| 課金額 | product-price |  | float | 100 | prc |  |
-| 通貨 | product-currency |  | 文字列(ISO4217) | JPY | cur |  |
-| 広告ターゲティングID(IDFA/AAID) | target |  | 文字列 |  | atid |  |
-| トラッキング拒否フラグ | lat |  | 真偽値 | 0 | lat | 端末側でトラッキング拒否しているかどうか |
-| SDKバージョン | sdk-version |  | 文字列 | 1.0.0 | sv | GenieeDMP SDKのバージョン |
-| OS | os | ○ | 文字列 | 1 | os | iOS:0 Android:1 |
-| OSバージョン | os-version |  | 文字列 | 6.0 | osv | iOS/Androidのバージョン |
-| アプリID | app-id | ○ | 文字列 | jp.co.geniee.sampleapp | app | iOS:アプリのアプリID Android:パッケージ名 |
-| アプリバージョン | app-version |  | 文字列 | 1.0.0 | apv | アプリのバージョン |
-| 端末名 | device |  | 文字列 | iOS:iPhone Android:LGL22 | dvc | 端末の型番 |
-| 任意の属性データ | attributes |  | JSON文字列 | {"gamecoin":"100"} | atr | アプリ開発者が任意に設定できる情報 |
-| 言語 | lang |  | 文字列 | ja | lang | 端末設定言語 |
-| キャリア | carrier |  | 整数 | 44010 | car | SIMから取れる情報（docomo：44010、SoftBank：44020、AU：44050） |
-| 通信種別 | network |  | 文字列 | wifi | nw |  |
+| 項目 | キー | 必須 | フォーマット | サンプル | 説明 |
+|:----------:|:-----------:|:------------:|:------------:|:------------:|:------------:|
+| イベントタイプ | type | ○ | 文字列 | install/purchase/event | インストール、通常イベント、課金イベントなどのイベント種別を識別 |
+| イベントの発生時刻 | time | ○ | タイムスタンプ | 1429855067 | イベントが発生した時のタインプスタンプ |
+| イベント名 | event |  | 文字列 | tutorial | 「チュートリアル完了」、「レベル10に達成」、などのイベント 開発者が任意文字列を指定可能 |
+| 起動時間 | active-time |  | 整数 | 20 | 秒数 |
+| アイテムID | product-id |  | 文字列 | jp.co.geniee.sampleapp.item1 |  |
+| 課金額 | product-price |  | float | 100 |  |
+| 通貨 | product-currency |  | 文字列(ISO4217) | JPY |  |
+| 広告ターゲティングID(IDFA/AAID) | target |  | 文字列 |  |  |
+| トラッキング拒否フラグ | lat |  | 真偽値 | 0 | 端末側でトラッキング拒否しているかどうか |
+| SDKバージョン | sdk-version |  | 文字列 | 1.0.0 | GenieeDMP SDKのバージョン |
+| OS | os | ○ | 文字列 | 1 | iOS:0 Android:1 |
+| OSバージョン | os-version |  | 文字列 | 6.0 | iOS/Androidのバージョン |
+| アプリID | app-id | ○ | 文字列 | jp.co.geniee.sampleapp | iOS:アプリのアプリID Android:パッケージ名 |
+| アプリバージョン | app-version |  | 文字列 | 1.0.0 | アプリのバージョン |
+| 端末名 | device |  | 文字列 | iOS:iPhone Android:LGL22 | 端末の型番 |
+| 任意の属性データ | attributes |  | JSON文字列 | {"gamecoin":"100"} | アプリ開発者が任意に設定できる情報 |
+| 言語 | lang |  | 文字列 | ja | 端末設定言語 |
+| キャリア | carrier |  | 整数 | 44010 | SIMから取れる情報（docomo：44010、SoftBank：44020、AU：44050） |
+| 通信種別 | network |  | 文字列 | wifi |  |
