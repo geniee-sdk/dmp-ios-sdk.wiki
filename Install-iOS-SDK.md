@@ -41,4 +41,4 @@ SDKの初期化時にトラッキング IDが必要になります。
 Infoタブの URL Types という項目で + ボタンを押下しURLスキームの設定を追加します。
 
 参考画像  
-![参考画像](URL_Types.png)
+![参考画像](wiki/images/URL_Types.png)
