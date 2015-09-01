@@ -4,7 +4,7 @@
 
 ###frameworkの追加
 
-Build Phasesタブの Link Binary With Libraries に以下のframeworkを追加します。
+XcodeのBuild Phasesタブの Link Binary With Libraries に、今回提供するGenieeDMP.framework以外にも以下のframeworkを追加します。GenieeDMP.framework以外のframeworkはApple提供のものです。
 
 * GenieeDMP.framework
 * SystemConfiguration.framework
@@ -12,10 +12,6 @@ Build Phasesタブの Link Binary With Libraries に以下のframeworkを追加�
 * StoreKit.framework
 * CoreTelephony.framework
 * CoreData.framework
-
-GenieeDMP.frameworkが今回提供するframeworkです。
-
-それ以外のframeworkはApple提供のものです。
 
 AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降となります。当SDKの対象OSはiOS6以降です。
 
