@@ -26,16 +26,14 @@ SDKを利用せず Web APIを利用した情報収集することも可能です
 | 項目 | キー | 必須 | フォーマット | サンプル | 説明 |
 |:----------:|:-----------:|:------------:|:------------:|:------------:|:------------:|
 | イベントタイプ | type | ○ | 文字列 | install/purchase/event | インストール、通常イベント、課金イベントなどのイベント種別を識別 |
-| イベントの発生時刻 | time | ○ | タイムスタンプ | 1429855067 | イベントが発生した時のタインプスタンプ |
-| イベント名 | event |  | 文字列 | tutorial | 「チュートリアル完了」、「レベル10に達成」、などのイベント 開発者が任意文字列を指定可能 |
-| 起動時間 | active-time |  | 整数 | 20 | 秒数 |
+| イベントの発生時刻 | time | ○ |unix time | 1429855067 | イベントが発生した時のタインプスタンプ |
+| イベント名 | event |  | 文字列 | tutorial | 任意文字列を指定可能 |
 | アイテムID | product-id |  | 文字列 | jp.co.geniee.sampleapp.item1 |  |
 | 課金額 | product-price |  | float | 100 |  |
-| 通貨 | product-currency |  | 文字列(ISO4217) | JPY |  |
+| 通貨 | product-currency |  | 文字列 | JPY | 通貨コード(ISO4217) |
 | 広告ターゲティングID(IDFA/AAID) | target |  | 文字列 |  |  |
 | トラッキング拒否フラグ | lat |  | 真偽値 | 0 | 端末側でトラッキング拒否しているかどうか |
-| SDKバージョン | sdk-version |  | 文字列 | 1.0.0 | GenieeDMP SDKのバージョン |
-| OS | os | ○ | 文字列 | 1 | iOS:0 Android:1 |
+| OS | os | ○ | 文字列 | ios/android |  |
 | OSバージョン | os-version |  | 文字列 | 6.0 | iOS/Androidのバージョン |
 | アプリID | app-id | ○ | 文字列 | jp.co.geniee.sampleapp | iOS:アプリのアプリID Android:パッケージ名 |
 | アプリバージョン | app-version |  | 文字列 | 1.0.0 | アプリのバージョン |
