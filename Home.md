@@ -2,6 +2,7 @@
 
 #### スタートガイド
 
+- [[トラッキングIDの取得|Getting-Tracking-ID]]
 - [[SDKの導入|Install-iOS-SDK]]
 
 #### 仕様
