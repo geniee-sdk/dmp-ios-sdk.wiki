@@ -11,7 +11,7 @@ SDKを利用せず Web APIを利用した情報収集することも可能です
 <dd>https://genieedmp.com/api/v1/store</dd>
 <dt>フォーマット</dt>
 <dd>x-www-url-form-encoded</dd>
-<dt>レンスポンス</dt>
+<dt>レスポンス</dt>
 <dd>成功 200</dd>
 </dl>
 
