@@ -19,9 +19,9 @@ attributes: 任意の属性データ (JSON文字列化して送信される)
 
 AppDelegate.m 内の didFinishLaunchingWithOptions 内で、SDKの初期化メソッド initialize の後で、
 
-`
+```
  + (void)setAutoSubmitForPayment:(BOOL)
-`
+```
 を呼び出す。
 
 ```
