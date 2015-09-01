@@ -9,20 +9,16 @@ AppDelegate.mに以下を記述します。
 
 ###初期化
 
-AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launchOptions メソッド内にSDK利用時の初期化のコードを記載します。初期化メソッドは以下の二つです。
+AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launchOptions メソッド内にSDK利用時の初期化のコードを記載します。初期化メソッドは以下です。
 
 1. + (void)initialize:(NSString *)trackingId
-1. + (void)initialize:(NSString *)trackingId conversionTracking:(BOOL)conversionTracking appUrl:(NSString *)appUrl
   
-上記initializeメソッドで共通の第一引数は**トラッキングID**です。  
-
-2番目のメソッドの第二引数は、コンバージョン計測を行うかどうかのフラグです。
-第三引数はコンバージョン計測実行後にWebブラウザからアプリに遷移するために必要なアプリのURLスキームです。第二引数でNOを指定している場合は利用されません。
+上記initializeメソッドの第一引数は**トラッキングID**です。
 
 例
 
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-        [GNDTracker initialize:@"12345678" sourceTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
+        [GNDTracker initialize:@"12345678"];
         (略)
         return YES;
     }
@@ -46,10 +42,24 @@ SDK初期化以外にもSDKへの設定をここで行います。
 
 そのため以下の手順が必要です。
 
- * アプリのURLスキームの設定
+ * アプリにURLスキームの設定
+ * SDK初期化時にSDKに上記URLスキームの指定
  * UIApplicationDelegateプロトコルのopenURLメソッドの実装
 
 アプリのURLスキームの設定は、導入のドキュメントを参照してください。
+
+SDKへのアプリURLスキームの指定は、SDKの初期化の直後に行います。
+前述のSDK初期化メソッドinitializeの直後に、以下のメソッドを利用して指定します。
+
+```
++ (void)setAppUrl(NSString *)appUrl;
+```
+
+SDK初期化時の例
+```
+[GNDTracker initialize:@"12345678"];
+[GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
+```
 
 AppDelegate.mファイルでUIApplicationDelegateプロトコルのopenURLメソッドを実装します。  
 openURLメソッドに渡されたパラメータをGNDTrackerのhandleUrlSchemeメソッドに渡しています。
