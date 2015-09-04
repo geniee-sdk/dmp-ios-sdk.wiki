@@ -7,7 +7,6 @@
 - [[初期化|Initialize-SDK]]
 - [[コンバージョン計測の設定|Setting-Conversion]]
 - [[イベント発行方法|Push-Event]]
-- [[APIによるアクセス|API-Ref]]
-- [[イベント一覧|Events]]
+- [[補足情報|https://github.com/geniee-sdk/dmp-android-sdk/wiki/%E8%A3%9C%E8%B6%B3%E6%83%85%E5%A0%B1]]
 
 <!-- #### 導入サポート -->
