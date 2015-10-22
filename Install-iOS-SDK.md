@@ -18,6 +18,15 @@ AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降となります�
 参考画像  
 ![参考画像](images/LinkBinary.png)
 
+###ファイルの追加
+
+####Reachability
+
+ネット接続確認ライブラリReachabilityを追加します。
+
+1. Reachabilityが既にプロジェクト、または利用する他ライブラリ内に含まれている場合、追加は必要ありません。追加するとコンパイル競合が発生します。
+1. Reachabilityが未利用の場合は、提供SDK内のlibsフォルダ内のファイル(Reachability.hとReachability.m)をプロジェクトに追加します。
+
 ###その他設定
 
 Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
