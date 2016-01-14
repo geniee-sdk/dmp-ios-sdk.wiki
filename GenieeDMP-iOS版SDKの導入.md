@@ -1,0 +1,184 @@
+# 1 プロジェクトの設定
+
+## 1.1 frameworkの追加
+
+XcodeのBuild Phasesタブの Link Binary With Libraries に、今回提供するGenieeDMP.framework以外にも以下のframeworkを追加します。
+GenieeDMP.framework以外のframeworkはApple提供のものです。
+
+* GenieeDMP.framework
+* SystemConfiguration.framework
+* AdSupport.framework
+* StoreKit.framework
+* CoreTelephony.framework
+* CoreData.framework
+
+AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降となります。当SDKの対象OSはiOS6以降です。
+
+参考画像
+
+![](images/LinkBinary.png)
+
+## 1.2 Reachabilityの追加
+
+ネット接続確認ライブラリReachabilityを追加します。
+
+1. Reachabilityが既にプロジェクト、または利用する他ライブラリ内に含まれている場合、追加は必要ありません。追加するとコンパイル競合が発生します。
+1. Reachabilityが未利用の場合は、提供SDK内のlibsフォルダ内のファイル(Reachability.hとReachability.m)をプロジェクトに追加します。
+
+## 1.3 その他設定
+
+Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
+
+参考画像
+
+![](images/Other_Linker.png)
+
+
+# 2 実装
+
+
+## 2.1 ヘッダのインポート
+
+AppDelegate.mに以下を記述します。
+
+    #import <GenieeDMP/GenieeDMP.h>
+
+
+## 2.2 初期化
+
+AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launchOptions メソッド内にSDK利用時の初期化のコードを記載します。初期化メソッドは以下です。
+
+```
++ (void)initialize:(NSString *)trackingId
+```
+
+上記initializeメソッドの第一引数は**トラッキングID**です。
+Geniee DMPの管理画面から**トラッキングID**(文字列)を取得できます。
+
+
+例
+```
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        [GNDTracker initialize:@"12345678"];
+        (略)
+        return YES;
+    }
+```
+SDK初期化以外にもSDKへの設定をここで行います。
+例としてアプリ内課金の課金情報の送信設定とログ出力レベルの設定です。
+
+例
+```
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        [GNDTracker initialize:@"12345678" sourceTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
+        [GNDTracker setAutoSubmitForPayment:YES];
+        [GNDTracker setLogLevel:GNTLogLevelVerbose];
+        (略)
+        return YES;
+    }
+```
+
+## 2.3 イベントの送信
+
+### 2.3.1 任意イベント送信
+
+任意のイベントを記録する場合は以下のGNDTrackerのメソッドを実行してください。
+```
+ + (void)pushEvent:(NSString *)eventName;
+```
+eventNameには任意の文字列を指定できます。
+また、eventNameの他にも複数のデータを送る場合には次のメソッドを利用してください。
+
+```
++ (void)pushEvent:(NSString *)eventName attributes:(NSDictionary *)attributes;
+```
+
+### 2.3.2 購入イベント送信
+
+アプリ内課金が発生した際にイベントを発行します。
+課金時に自動的にサーバに送信される自動送信設定と、SDK利用者が手動で行うマニュアル送信設定があります。
+両者の設定はSDKの初期化時に行います。
+イベントの重複を避けるため自動送信設定時にマニュアル送信は併用しないでください。
+
+* 自動送信の設定
+
+AppDelegate.m 内の didFinishLaunchingWithOptions 内で、SDKの初期化メソッド initialize の後で、
+
+```
+ + (void)setAutoSubmitForPayment:(BOOL)
+```
+を呼び出す。
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+
+    [GNDTracker initialize:@"12345678" conversionTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
+    [GNDTracker setAutoSubmitForPayment:YES];
+    (略)
+    return YES;
+}
+```
+
+* マニュアル送信の実装
+
+以下メソッドを呼ぶ。
+
+```
++ (void)pushPurchase:(NSString *)productId price:(float)price currency:(NSString *)currency
+```
+
+使用例
+
+```
+[GNDTracker pushPurchase:productId price:@(200.0) currency:@"JPY"];
+```
+
+<br>
+
+## 2.4 コンバージョン計測の設定
+
+コンバージョン計測を実行する場合、コンバージョン計測を実施後にURLスキームの仕組みを利用してアプリ(SDKを利用し実装しているアプリ)に制御を戻す必要があります。
+
+そのため以下の手順が必要です。
+
+ * アプリにURLスキームの設定
+ * SDK初期化時にSDKに上記URLスキームの指定
+ * UIApplicationDelegateプロトコルのopenURLメソッドの実装
+
+### 2.4.1 URLスキームの設定
+
+Infoタブの URL Types という項目で + ボタンを押下しURLスキームの設定を追加します。
+
+参考画像
+
+![](images/URL_Types.png)
+
+### 2.4.2 SDK初期化時にアプリURLスキームの指定
+SDKへのアプリURLスキームの指定は、SDKの初期化の直後に行います。
+前述のSDK初期化メソッドinitializeの直後に、以下のメソッドを利用して指定します。
+
+```
++ (void)setAppUrl(NSString *)appUrl;
+```
+
+SDK初期化時の例
+```
+[GNDTracker initialize:@"12345678"];
+[GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
+```
+
+### 2.4.3 openURLメソッドの実装
+AppDelegate.mファイルでUIApplicationDelegateプロトコルのopenURLメソッドを実装します。
+openURLメソッドに渡されたパラメータをGNDTrackerのhandleUrlSchemeメソッドに渡しています。
+
+例
+```
+    - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+        [GNDTracker handleUrlScheme:url sourceApplication:sourceApplication annotation:annotation];
+    }
+```
+
+### 2.4.4 その他制限事項
+
+コンバージョン計測を実施するアプリのアプリバージョンは、x.y.z (例:1.0.0) の形式で設定してください。
+x.y の形式ではコンバージョン計測を実行できません。
