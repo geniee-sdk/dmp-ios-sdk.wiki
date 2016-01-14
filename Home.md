@@ -1,3 +1,3 @@
 ## Document
 - [[日本語|GenieeDMP-iOS版SDKの導入]]
-- [[English|Initialize-SDK]]
+- [[English|Getting Started with Geniee DMP (iOS)]]
