@@ -2,7 +2,11 @@
 
 GenieeDMP SDKは組み込まれたアプリの操作や端末の情報を収集するライブラリです。
 
-## 1.1 iOS版 SDKで計測できるもの
+## 1.1 対応OSバージョン
+
+iOS6以降
+
+## 1.2 iOS版 SDKで計測できるもの
 - アプリのインストール
 - コンバージョン計測（広告流入によるインストール）
 - 任意に設定したイベント
@@ -10,21 +14,21 @@ GenieeDMP SDKは組み込まれたアプリの操作や端末の情報を収集�
 - アプリ内課金イベント
 - 端末内のインストール済みアプリ
 
-## 1.2 データ収集の挙動
+## 1.3 データ収集の挙動
 SDKで収集したデータは集計サーバに送信する前にいったんローカルDBに保存されます。
 端末が一時的にネットワークに接続していない場合、後でネットワークに接続した際に保存したデータをサーバへ送信します。
 データは最大1000件まで保持し、これを超えると古いデータから順番に削除されます。
 （保存件数の上限は今後変更される可能性があります）
 
-
 # 2 SDK組み込み
+
+下記の説明ではXcodeを使用しています。
 
 ## 2.1 プロジェクトの設定
 
 ### frameworkの追加
 
-XcodeのBuild Phasesタブの Link Binary With Libraries に、今回提供するGenieeDMP.framework以外にも以下のframeworkを追加します。
-GenieeDMP.framework以外のframeworkはApple提供のものです。
+XcodeのBuild Phasesタブの Link Binary With Libraries に以下のframeworkを追加します。
 
 * GenieeDMP.framework
 * SystemConfiguration.framework
@@ -33,7 +37,8 @@ GenieeDMP.framework以外のframeworkはApple提供のものです。
 * CoreTelephony.framework
 * CoreData.framework
 
-AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降となります。当SDKの対象OSはiOS6以降です。
+GenieeDMP.framework以外はAppleから提供されているframeworkです。
+AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降です。
 
 参考画像
  
