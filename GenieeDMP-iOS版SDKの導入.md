@@ -2,9 +2,9 @@
 
 GenieeDMP SDKは組み込まれたアプリの操作や端末の情報を収集するライブラリです。
 
-## 1.1 対応OSバージョン
+## 1.1 対象OSバージョン
 
-iOS6以降
+iOS 6以降
 
 ## 1.2 iOS版 SDKで計測できるもの
 - アプリのインストール
@@ -38,7 +38,6 @@ XcodeのBuild Phasesタブの Link Binary With Libraries に以下のframework�
 * CoreData.framework
 
 GenieeDMP.framework以外はAppleから提供されているframeworkです。
-AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降です。
 
 参考画像
  
@@ -54,6 +53,8 @@ AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降です。
 ### Other Linker Flagsの設定
 
 Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
+設定が漏れた場合、ビルドエラーとなります。
+
 
 参考画像
 
