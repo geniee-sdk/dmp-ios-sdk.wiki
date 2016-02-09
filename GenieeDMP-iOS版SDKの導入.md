@@ -150,7 +150,7 @@ GNDTrackerの初期化処理の際にオプションを有効にすると自動�
 情報の収集はアプリの起動時に行われます。前回の収集から最低１日以上経過しないと次の収集は実施しません。
 
 ```
-[GNDTracker setEnableUploadingInstalledApps:true];
+[GNDTracker setEnableInstalledAppsCollection:YES];
 ```
 
 またGNDTrackerの初期化処理はアプリが再起動した際に再び実施されますので、ユーザが無効にする選択をした場合はNSUserDefaultsに保持するなどして、GNDTrackerのオプションを切り替えるよう実装してください。
