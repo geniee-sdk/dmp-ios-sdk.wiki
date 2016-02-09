@@ -22,7 +22,7 @@ SDKで収集したデータは集計サーバに送信する前にいったん�
 
 # 2 SDK組み込み
 
-下記の説明ではXcodeを使用しています。
+下記の説明ではXcode 7を使用しています。
 
 ## 2.1 プロジェクトの設定
 
@@ -46,12 +46,12 @@ AdSupport.framework、StoreKit.frameworkの対象OSはiOS6以降です。
 
 ###  Reachabilityの追加
 
-ネット接続確認ライブラリReachabilityを追加します。
+通信状態を確認するライブラリ、Reachabilityを追加します。
 
 1. Reachabilityが既にプロジェクト、または利用する他ライブラリ内に含まれている場合、追加は必要ありません。追加するとコンパイル競合が発生します。
-1. Reachabilityが未利用の場合は、提供SDK内のlibsフォルダ内のファイル(Reachability.hとReachability.m)をプロジェクトに追加します。
+1. Reachabilityを使用していない場合は、提供SDK内のlibsフォルダ内のファイル(Reachability.hとReachability.m)をプロジェクトに追加します。
 
-### その他設定
+### Other Linker Flagsの設定
 
 Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
 
