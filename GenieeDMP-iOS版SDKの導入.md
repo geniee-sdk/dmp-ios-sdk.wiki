@@ -115,7 +115,7 @@ SDK初期化以外にもSDKへの設定をここで行います。
 
 ### ログレベル
 
-ログレベルは次のメソッドで指定します。
+ログレベルは次のメソッドで指定します。指定しない場合は、GNDLogLevelNoneがデフォルトになります。
 
 ```
 [GNDTracker setLogLevel:GNTLogLevelVerbose];
