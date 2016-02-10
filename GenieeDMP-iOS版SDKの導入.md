@@ -16,9 +16,14 @@ iOS 6以降
 
 ## 1.3 データ収集の挙動
 SDKで収集したデータは集計サーバに送信する前にいったんローカルDBに保存されます。
-端末が一時的にネットワークに接続していない場合、後でネットワークに接続した際に保存したデータをサーバへ送信します。
+端末が一時的にネットワークに接続していなかった場合、その後アプリが通信可能な状態になってから保存データをサーバへ送信します。
 データは最大1000件まで保持し、これを超えると古いデータから順番に削除されます。
 （保存件数の上限は今後変更される可能性があります）
+
+## 1.4 トラッキングIDの取得
+Geniee SDKを利用するにあたりトラッキングIDを設定する必要があります。
+トラッキングIDの取得については別途ご案内いたします。
+
 
 # 2 SDK組み込み
 
@@ -61,7 +66,9 @@ Build SettingsタブのOther Linker Flagsに **-ObjC** を追加します。
 ![](images/Other_Linker.png)
 
 
-## 2.2 初期設定の実装
+## 2.2 初期処理の実装
+
+トラッキングを行う前に初期処理が必要です。
 
 ### ヘッダのインポート
 
@@ -70,19 +77,18 @@ AppDelegate.mに以下を記述します。
     #import <GenieeDMP/GenieeDMP.h>
 
 
-### 初期化
+### 初期処理
 
-AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launchOptions メソッド内にSDK利用時の初期化のコードを記載します。初期化メソッドは以下です。
+AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launchOptions メソッド内でGNDTrackerの初期処理を行います。
+次のメソッドを用います。
 
 ```
 + (void)initialize:(NSString *)trackingId
 ```
-
-上記initializeメソッドの第一引数は**トラッキングID**です。
-Geniee DMPの管理画面から**トラッキングID**(文字列)を取得できます。
+メソッドの引数には**トラッキングID**を指定してください。
 
 
-例
+実装例
 ```
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
         [GNDTracker initialize:@"12345678"];
@@ -90,10 +96,12 @@ Geniee DMPの管理画面から**トラッキングID**(文字列)を取得で�
         return YES;
     }
 ```
-SDK初期化以外にもSDKへの設定をここで行います。
-例としてアプリ内課金の課金情報の送信設定とログ出力レベルの設定です。
 
-例
+### オプション設定
+
+初期処理の際にトラッキングの各種オプションを指定できます。
+
+実装例(アプリ内課金イベントの自動送信とログレベルを設定)
 ```
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
         [GNDTracker initialize:@"12345678" sourceTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
@@ -104,7 +112,7 @@ SDK初期化以外にもSDKへの設定をここで行います。
     }
 ```
 
-以下のようなメソッドがあります。
+以下のようなオプション設定があります。（詳細は別途説明）
 
 | 設定                       | 値          | 概要                                 |
 |:-------------------------:|:-----------:|:------------------------------------:|
@@ -112,6 +120,7 @@ SDK初期化以外にもSDKへの設定をここで行います。
 |enableInstalledAppsCollection   |boolean      |インストール済みアプリの収集機能を有効化する |
 |setAutoSubmitForPayment   |boolean      |課金イベントの送信を自動的に行うかどうか |
 |setLogLevel   |ログレベル      |SDKのログ出力レベルの設定 |
+
 
 ### ログレベル
 
