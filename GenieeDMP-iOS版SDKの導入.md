@@ -96,7 +96,8 @@ SDK初期化以外にもSDKへの設定をここで行います。
 例
 ```
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-        [GNDTracker initialize:@"12345678" sourceTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
+        [GNDTracker initialize:@"12345678"];
+        [GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
         [GNDTracker setAutoSubmitForPayment:YES];
         [GNDTracker setLogLevel:GNTLogLevelVerbose];
         (略)
@@ -278,4 +279,3 @@ openURLメソッドに渡されたパラメータをGNDTrackerのhandleUrlScheme
 
 コンバージョン計測を実施するアプリのアプリバージョンは、x.y.z (例:1.0.0) の形式で設定してください。
 x.y の形式ではコンバージョン計測に対応していません。
-
