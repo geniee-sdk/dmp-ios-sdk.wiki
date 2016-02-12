@@ -230,17 +230,19 @@ handleUrlSchemeの引数には、openURLの引数をそのまま渡します。
 
 * 自動送信を有効にする場合
 
-SDKの初期処理の際に下記のメソッど
+SDKの初期処理の際に下記のメソッドを呼ぶ。
 
 ```
  + (void)setAutoSubmitForPayment:(BOOL)
 ```
 
+使用例
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
-    [GNDTracker initialize:@"12345678" conversionTracking:YES appUrl:@"sampleapp://jp.co.geniee.sample"];
+    [GNDTracker initialize:@"12345678"];
+    [GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
     [GNDTracker setAutoSubmitForPayment:YES];
     (略)
     return YES;
@@ -300,6 +302,5 @@ arrayタグ内に、下記のようにインストールされていることを
 ### 制限事項
 
 iOS9以降では、iOSでの制限により、上記で調査が可能なアプリは50個までとなります。50個目以降に記述されたアプリは、インストールされていないものと判定されます。
-
 
 
