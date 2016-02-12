@@ -139,28 +139,92 @@ AppDelegate.m内の applicaiton:application didFinishLaunchingWithOptions:launch
 | GNDLogLevelError | エラー発生時用のログ出力をする |
 | GNDLogLevelVerbose | 詳細なログ出力をする |
 
-# 3 各種トラッキング方法
+# 3 各種トラッキングについて
 
 ## 3.1 アプリのインストール情報の送信
 
-アプリの初回起動において、インストールイベントのデータが送信されます。デベロッパーが明示的にイベント送信の処理を呼び出す必要はありません。コンバージョン計測が行われる設定になっている場合、コンバージョン計測が終わってから送信され、コンバージョン計測が行われない場合は起動時にすぐ送信します。
+アプリの初回起動時に、GNDTrackerの初期処理が実施されるとインストール情報のデータが送信されます。デベロッパーが明示的にイベント送信の処理を呼び出す必要はありません。
+また、アプリが削除され再インストールされた場合はもう一度インストールイが送信されます。
 
-初回の起動時に送られなかった場合、二度目以降の起動時に送信されます。また、アプリが削除され再インストールされた場合は、その際にもう一度インストールイベントが送信されます。
 
-## 3.2 任意イベントの送信
+## 3.2 コンバージョン計測
 
-任意のイベントを記録する場合は以下のGNDTrackerのメソッドを実行してください。
+GenieeDMP SDKではWeb広告からのコンバージョン（ユーザがWeb広告をクリックしてインストール）の計測をサポートしています。
+コンバージョン計測を実施する条件が整っている場合、以下のような流れで計測されます。
+
+1. アプリがインストールされ起動する
+2. SDKが初期処理内でコンバージョン計測の設定を確認する
+3. 設定が有効であれば、SDKが自動で端末のブラウザを立ち上げコンバージョン計測URLにアクセスさせる
+4. その後、カスタムURLスキーマの仕組みを利用してブラウザから元のアプリ画面に自動的に戻る
+
+
+コンバージョン計測の中でカスタムURLスキーマを利用しているため、プロジェクトにその設定を行う必要があります。
+下記のように設定を行ってください。
+
+### URLスキーマの登録
+
+Infoタブの URL Types という項目で + ボタンを押下しURLスキーマの設定を追加します。
+
+参考画像
+
+![](images/URL_Types.png)
+
+
+設定後、ブラウザにURLを入力してアプリが立ち上がることを確認してください。
+（上の例ではブラウザでURLをsampleapp://jp.co.geniee.sampleに指定するとアプリに遷移）
+
+
+### SDKにアプリURLを指定
+設定したURLスキームをもとに、コンバージョン計測後にブラウザから戻ってくるアプリ画面のURLをSDKの初期処理の際に指定します。
+
+実装例
+```
+[GNDTracker initialize:@"12345678"];
+[GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
+```
+
+SDKの初期処理でURLを指定しなかった場合、コンバージョン計測が実施されません。
+
+
+### openURLメソッドの実装
+AppDelegate.mを編集し、カスタムURLスキーマを利用したアプリ起動時に、GNDTrackerの処理を呼び出すようにします。
+UIApplicationDelegateプロトコルのopenURLメソッド内で
+GNDTrackerのhandleUrlSchemeメソッドを実行します。
+handleUrlSchemeの引数には、openURLの引数をそのまま渡します。
+
+実装例
+```
+    - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+        [GNDTracker handleUrlScheme:url sourceApplication:sourceApplication annotation:annotation];
+    }
+```
+
+### コンバージョン計測のテスト
+
+テストを行うには、DMP管理ツール上で広告キャンペーンを登録しランディングページURLを取得する必要があります。詳細はGenieeよりご案内いたします。
+
+
+### 制限事項
+
+コンバージョン計測を行うアプリのアプリバージョンは、x.y.z (例:1.0.0) の形式で設定してください。
+バージョンがx.y の形式ではコンバージョン計測に対応していません。
+
+
+## 3.3 任意イベントの送信
+
+アプリの処理内で任意のタイミングでデータ収集を行う場合はpushEventメソッドを利用してください。任意の文字列を送信することができるので、集計レポートで判別できるイベント名を指定してください。
+
 ```
  + (void)pushEvent:(NSString *)eventName;
 ```
-eventNameには任意の文字列を指定できます。
-また、eventNameの他にも複数のデータを送る場合には次のメソッドを利用してください。
+
+またイベント名以外に複数の属性値を送信することも可能です。
 
 ```
 + (void)pushEvent:(NSString *)eventName attributes:(NSDictionary *)attributes;
 ```
 
-## 3.3 アプリ内課金イベントの送信
+## 3.4 アプリ内課金イベントの送信
 
 アプリ内課金が発生した際にイベントを発行します。
 課金時に自動的にサーバに送信される自動送信設定と、SDK利用者が手動で行うマニュアル送信設定があります。
@@ -241,50 +305,4 @@ arrayタグ内に、下記のようにインストールされていることを
 iOS9以降では、iOSでの制限により、上記で調査が可能なアプリは50個までとなります。50個目以降に記述されたアプリは、インストールされていないものと判定されます。
 
 
-## 3.6 コンバージョン計測の設定
 
-コンバージョン計測を実行する場合、コンバージョン計測を実施後にURLスキームの仕組みを利用してアプリ(SDKを利用し実装しているアプリ)に制御を戻す必要があります。
-
-そのため以下の手順が必要です。
-
- * アプリにURLスキームの設定
- * SDK初期化時にSDKに上記URLスキームの指定
- * UIApplicationDelegateプロトコルのopenURLメソッドの実装
-
-### URLスキームの設定
-
-Infoタブの URL Types という項目で + ボタンを押下しURLスキームの設定を追加します。
-
-参考画像
-
-![](images/URL_Types.png)
-
-### SDK初期化時にアプリURLスキームの指定
-SDKへのアプリURLスキームの指定は、SDKの初期化の直後に行います。
-前述のSDK初期化メソッドinitializeの直後に、以下のメソッドを利用して指定します。
-
-```
-+ (void)setAppUrl(NSString *)appUrl;
-```
-
-SDK初期化時の例
-```
-[GNDTracker initialize:@"12345678"];
-[GNDTracker setAppUrl:@"sampleapp://jp.co.geniee.sample"];
-```
-
-### openURLメソッドの実装
-AppDelegate.mファイルでUIApplicationDelegateプロトコルのopenURLメソッドを実装します。
-openURLメソッドに渡されたパラメータをGNDTrackerのhandleUrlSchemeメソッドに渡しています。
-
-例
-```
-    - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
-        [GNDTracker handleUrlScheme:url sourceApplication:sourceApplication annotation:annotation];
-    }
-```
-
-### 制限事項
-
-コンバージョン計測を実施するアプリのアプリバージョンは、x.y.z (例:1.0.0) の形式で設定してください。
-x.y の形式ではコンバージョン計測に対応していません。
