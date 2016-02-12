@@ -212,7 +212,7 @@ handleUrlSchemeの引数には、openURLの引数をそのまま渡します。
 
 ## 3.3 任意イベントの送信
 
-アプリの処理内で任意のタイミングでデータ収集を行う場合はpushEventメソッドを利用してください。任意の文字列を送信することができるので、集計レポートで判別できるイベント名を指定してください。
+アプリの処理内で任意のタイミングでデータ収集を行う場合はpushEventメソッドを利用してください。任意の文字列をイベント名として送信することができます。集計レポートで判別できるようイベント名を指定してください。
 
 ```
  + (void)pushEvent:(NSString *)eventName;
@@ -226,19 +226,16 @@ handleUrlSchemeの引数には、openURLの引数をそのまま渡します。
 
 ## 3.4 アプリ内課金イベントの送信
 
-アプリ内課金が発生した際にイベントを発行します。
-課金時に自動的にサーバに送信される自動送信設定と、SDK利用者が手動で行うマニュアル送信設定があります。
-両者の設定はSDKの初期化時に行います。
-イベントの重複を避けるため自動送信設定時にマニュアル送信は併用しないでください。
+アプリ内課金が発生した際に情報を送信する方法として2種類の実装方法があります、
 
-* 自動送信の設定
+* 自動送信を有効にする場合
 
-AppDelegate.m 内の didFinishLaunchingWithOptions 内で、SDKの初期化メソッド initialize の後で、
+SDKの初期処理の際に下記のメソッど
 
 ```
  + (void)setAutoSubmitForPayment:(BOOL)
 ```
-を呼び出す。
+
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
